@@ -1,126 +1,16 @@
-# HomeAssist - Home Service Management System
+# React + Vite
 
-A full-stack web application for managing home services with role-based authentication for Admin, Users, and Service Providers.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Tech Stack
+Currently, two official plugins are available:
 
-- **Frontend**: React.js with Vite
-- **Backend**: Node.js with Express.js
-- **Database**: MongoDB
-- **Authentication**: JWT (JSON Web Tokens)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Project Structure
+## React Compiler
 
-```
-HOMEASSIST/
-├── homeassist/          # React frontend
-├── backend/             # Node.js backend
-└── README.md
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Setup Instructions
+## Expanding the ESLint configuration
 
-### Prerequisites
-
-- Node.js (v14 or higher)
-- MongoDB Compass or MongoDB installed locally
-- Git
-
-### Backend Setup
-
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start MongoDB (make sure MongoDB is running on localhost:27017)
-
-4. Start the backend server:
-   ```bash
-   npm run dev
-   ```
-   
-   The backend will run on `http://localhost:5000`
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd homeassist
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   
-   The frontend will run on `http://localhost:5173`
-
-## Features
-
-### Authentication System
-- **User Registration**: Users can sign up as Admin, User, or Service Provider
-- **User Login**: Secure login with JWT tokens
-- **Role-based Access**: Different dashboards for different user roles
-
-### User Roles
-
-1. **Admin Dashboard**
-   - Manage Users
-   - Manage Service Providers
-   - System Settings
-   - Reports
-
-2. **User Dashboard**
-   - Book Services
-   - View Bookings
-   - Service History
-   - Profile Settings
-
-3. **Service Provider Dashboard**
-   - View Service Requests
-   - Manage Services
-   - Schedule Management
-   - Earnings Tracking
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `GET /api/auth/me` - Get current user info
-
-## Environment Variables
-
-Create a `.env` file in the backend directory:
-
-```
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/homeassist
-JWT_SECRET=your_jwt_secret_key_here
-```
-
-## Usage
-
-1. Start both backend and frontend servers
-2. Open `http://localhost:5173` in your browser
-3. Register as a new user or login with existing credentials
-4. Access role-specific dashboards based on your user type
-
-## Next Steps
-
-- Implement service booking functionality
-- Add service provider management
-- Create admin panel features
-- Add payment integration
-- Implement real-time notifications
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

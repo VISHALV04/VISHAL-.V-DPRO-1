@@ -1,0 +1,141 @@
+/* ============================================
+   GLOBAL STYLES - VARIABLES, RESET & BASE
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+/* ─── CSS Custom Properties ─────────────────── */
+:root {
+  --col-bg:          #0a0f1e;
+  --col-surface:     #111827;
+  --col-surface-2:   #1a2234;
+  --col-surface-3:   #1f2d44;
+  --col-border:      rgba(255,255,255,0.07);
+  --col-border-hover:rgba(255,255,255,0.14);
+
+  --col-primary:     #c9a84c;
+  --col-primary-lt:  #e2c47a;
+  --col-primary-dk:  #a07830;
+  --col-accent:      #4c8ef5;
+  --col-accent-2:    #7c3aed;
+  --col-success:     #10b981;
+  --col-warning:     #f59e0b;
+  --col-danger:      #ef4444;
+  --col-info:        #38bdf8;
+
+  --col-text:        #f0f4ff;
+  --col-text-2:      #9fadc4;
+  --col-text-3:      #5e6f8a;
+  --col-text-inv:    #0a0f1e;
+
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 9999px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --shadow-glow:0 0 32px rgba(201,168,76,0.15);
+  --shadow-card:0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --gradient-gold: linear-gradient(135deg, #c9a84c 0%, #e2c47a 50%, #c9a84c 100%);
+  --gradient-dark: linear-gradient(160deg, #111827 0%, #0a0f1e 100%);
+  --gradient-card: linear-gradient(145deg, #1a2234 0%, #111827 100%);
+  --gradient-hero: linear-gradient(160deg, #0d1525 0%, #0a0f1e 40%, #0d1a30 100%);
+}
+
+/* ─── Reset & Base ───────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--col-bg);
+  color: var(--col-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar            { width: 5px; height: 5px; }
+::-webkit-scrollbar-track      { background: var(--col-surface); }
+::-webkit-scrollbar-thumb      { background: var(--col-surface-3); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover{ background: var(--col-primary-dk); }
+
+/* ─── Loading ────────────────────────────────── */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1rem;
+  color: var(--col-primary);
+  font-weight: 500;
+  gap: 1rem;
+  background: var(--col-bg);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(201,168,76,0.2);
+  border-top-color: var(--col-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-10px) rotate(2deg); }
+}

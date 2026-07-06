@@ -1,0 +1,158 @@
+/* ============================================
+   SERVICE DASHBOARD STYLES
+   ============================================ */
+
+/* ─── Services Grid ──────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  background: var(--gradient-card);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--col-border);
+  transition: var(--transition);
+}
+
+.service-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.2); }
+.service-card h4 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; color: var(--col-text); }
+
+/* ─── Lists ──────────────────────────────────── */
+.requests-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.request-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gradient-card);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--col-border);
+  transition: var(--transition);
+}
+
+.request-item:hover {
+  border-color: var(--col-border-hover);
+}
+
+.request-info h4 {
+  margin: 0 0 0.4rem; color: var(--col-text); font-weight: 600;
+}
+
+.request-info p {
+  margin: 0.2rem 0; color: var(--col-text-2); font-size: 0.9rem;
+}
+
+.request-info { flex: 1; }
+.request-actions { display: flex; gap: 0.875rem; align-items: center; }
+
+/* ─── Schedule ───────────────────────────────── */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.schedule-item {
+  background: var(--gradient-card);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--col-border);
+}
+
+.schedule-item h4 { margin-bottom: 1rem; color: var(--col-text); font-weight: 600; }
+
+.appointment p {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.875rem;
+  background: rgba(201,168,76,0.06);
+  border-radius: var(--radius-sm);
+  color: var(--col-text-2);
+  font-size: 0.9rem;
+  border-left: 2px solid rgba(201,168,76,0.3);
+}
+
+/* ─── Filter Panel ───────────────────────────── */
+.filter-panel {
+  background: var(--col-surface-2);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  border: 1px solid var(--col-border);
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.filter-group label { font-weight: 600; color: var(--col-text-2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.filter-group select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--col-border-hover);
+  border-radius: var(--radius-sm);
+  background: var(--col-surface);
+  color: var(--col-text);
+  min-width: 145px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-group select:focus { border-color: var(--col-primary); box-shadow: 0 0 0 2px rgba(201,168,76,0.1); }
+.filter-group select:disabled { background: var(--col-bg); color: var(--col-text-3); cursor: not-allowed; }
+
+.filter-info { margin-left: auto; color: var(--col-text-3); font-weight: 500; font-size: 0.85rem; }
+
+.no-complaints {
+  text-align: center;
+  padding: 3rem;
+  color: var(--col-text-3);
+  background: var(--col-surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--col-border);
+}
+
+.no-complaints p { margin: 0; font-size: 1rem; }
+
+/* ─── Service Feedback Display ─────────────────── */
+.service-feedback-display {
+  background: rgba(251, 191, 36, 0.06);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #fbbf24;
+  margin-top: 0.5rem;
+}
+
+.service-feedback-display .feedback-rating {
+  margin-bottom: 0.25rem;
+}
+
+.service-feedback-display .feedback-comment {
+  font-size: 0.8rem;
+  margin: 0.25rem 0;
+}
+
+.service-feedback-display .feedback-date {
+  font-size: 0.7rem;
+}
+
+/* ─── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .request-item { flex-direction: column; gap: 1rem; text-align: center; }
+}
